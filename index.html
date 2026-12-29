@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1c2b52">
+<title>MIHOプロジェクト企画書</title>
+<style>
+:root{
+  --navy:#1c2b52; --ink:#1f2638; --sub:#566079; --line:#d9deea; --rule:#eef1f7;
+  --paper:#fff; --desk:#f1f4f9; --custard:#ffd257; --caramel:#8f5200;
+  --c1:#2f55b0; --c2:#d08a0c; --c3:#16967f; --c4:#8a3f9e;
+  --pad:clamp(20px,5.4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.45;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.sub{color:var(--sub)}
+.small{font-size:14px;line-height:1.75}
+
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 56px) var(--pad) 60px}
+.wrap{max-width:980px;margin:0 auto}
+header .doc{font-size:15px;color:#c9d3ec}
+header h1{font-size:clamp(34px,6.6vw,60px);line-height:1.35;margin:18px 0 24px;letter-spacing:.01em}
+mark{background:linear-gradient(transparent 66%,rgba(255,210,87,.5) 66%);color:inherit}
+header p.lead{font-size:19px;max-width:34em;color:#e8edf9}
+header .assume{margin-top:36px;padding-top:18px;border-top:1px solid #45568a;font-size:14px;color:#c9d3ec}
+
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav ul{max-width:980px;margin:0 auto;display:flex;overflow-x:auto;padding:0 calc(var(--pad) - 12px);scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;white-space:nowrap;color:var(--sub);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--navy);font-weight:700;border-color:var(--custard)}
+a:focus-visible{outline:3px solid var(--c1);outline-offset:-3px}
+
+section{padding:60px var(--pad) 0;scroll-margin-top:36px}
+section:last-of-type{padding-bottom:72px}
+h2{font-size:clamp(25px,3.7vw,32px);color:var(--navy);margin-bottom:10px}
+.intro{max-width:38em;margin-bottom:26px}
+h3{font-size:19px;color:var(--navy)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px}
+.gap{margin-top:20px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr)}
+.three>*{padding:0 20px;border-left:1px solid var(--line)}
+.three>*:first-child{padding-left:0;border:0}
+.three>*:last-child{padding-right:0}
+.three p{margin-top:8px;font-size:16px}
+.give{font-weight:700;color:var(--caramel)}
+
+.miho{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;background:var(--navy);color:#fff;border-radius:10px;padding:32px}
+.miho h3{color:#fff;font-size:30px}
+.miho dl{display:grid;grid-template-columns:4.6em 1fr;gap:8px 12px;font-size:15px;line-height:1.7}
+.miho dt{color:#b7c4e6}
+.quote{font-size:20px;line-height:1.75;margin:14px 0;font-weight:700}
+.cast p{margin-top:8px;font-size:15px;line-height:1.75}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--rule)}
+.steps li:first-child{border:0;padding-top:0}.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--custard);color:var(--navy);font-weight:700;font-size:15px;display:grid;place-items:center}
+.steps b{color:var(--navy)}
+
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:13px 12px;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--sub);font-size:14px;font-weight:400;padding-top:0}
+tbody th{color:var(--navy)}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.r{text-align:right;white-space:nowrap}
+tfoot th,tfoot td{border-top:2px solid var(--navy);font-weight:700;color:var(--navy)}
+.scroll{overflow-x:auto}
+.main td,.main th{background:#fff8e1}
+.main>:first-child{box-shadow:-12px 0 #fff8e1}.main>:last-child{box-shadow:12px 0 #fff8e1}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+.week{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 10px}
+.week i{height:24px;border-radius:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.flow li{position:relative;border-top:4px solid var(--navy);padding-top:12px;font-size:16px;line-height:1.65}
+.flow li.human{border-color:var(--custard)}
+.flow small{display:block;font-size:14px;color:var(--sub)}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:10px;color:var(--sub)}
+
+.chart{display:grid;grid-template-columns:repeat(5,1fr);height:300px;border-bottom:1px solid #9aa5bf;margin-top:20px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col b{color:var(--navy);font-size:18px;margin-bottom:6px;white-space:nowrap}
+.col small{font-size:13px;font-weight:400}
+.bar{width:44px;display:flex;flex-direction:column;gap:2px}
+.bar i{display:block;height:calc(var(--v)*3.5px)}
+.bar i:first-child{border-radius:4px 4px 0 0}
+.months{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:15px;color:var(--sub);padding-top:8px}
+
+.risk li{padding:16px 0;border-top:1px solid var(--line)}
+.risk li:first-child{border:0;padding-top:0}.risk li:last-child{padding-bottom:0}
+.decide{background:var(--custard);border-radius:10px;padding:30px;color:var(--navy)}
+.decide .big{font-size:23px;font-weight:700;line-height:1.6;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-area-inset-bottom) + 36px);color:var(--sub);font-size:14px}
+
+@media(max-width:640px){
+  .two,.three,.miho,.flow{grid-template-columns:1fr}
+  .three>*{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+  .three>*:first-child{padding-top:0}.three>*:last-child{padding-bottom:0}
+  .flow li:not(:last-child)::after{content:none}
+  .sheet,.miho,.decide{padding:20px}
+  .scroll table{min-width:520px}.bar{width:32px}.col b{font-size:15px}
+}
+@media print{nav{display:none}body{background:#fff}.sheet,.miho,.decide,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="doc">MIHOプロジェクト企画書　EST（設立準備中）　2026年12月29日版</p>
+  <h1>AIなのに、<br>AIがわからない。</h1>
+  <p class="lead">新人AI社員MIHOの、SNS運営の裏側ぜんぶ見せます。物語で人を集め、SNS半自動化の導入支援で早期に収益化する計画です。</p>
+  <p class="assume">売上と件数は、受注や販売の実績がない段階での仮定です。</p>
+</div></header>
+
+<nav aria-label="目次"><ul>
+  <li><a href="#about">概要</a></li><li><a href="#cast">登場人物</a></li><li><a href="#model">収益モデル</a></li><li><a href="#start">1〜2月</a></li><li><a href="#roadmap">売上計画</a></li><li><a href="#growth">成長戦略</a></li><li><a href="#risk">基準とリスク</a></li><li><a href="#decide">体制</a></li>
+</ul></nav>
+
+<main class="wrap">
+<section id="about">
+  <h2>企画概要</h2>
+  <p class="intro">強みは、<mark>キャラクターは架空、運営の数字と失敗は実話</mark>であること。同じ物語を入口に、3つの顧客層へ別々の商品を届けます。</p>
+  <div class="sheet three">
+    <div><h3>小規模事業者</h3><p>SNSに手が回らない</p><p class="give">半自動化の導入支援</p></div>
+    <div><h3>AI初心者</h3><p>解説が難しい</p><p class="give">noteの奮闘記、手順書</p></div>
+    <div><h3>MIHOのファン</h3><p>もっと見たい</p><p class="give">日常投稿、ポートレート</p></div>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <p class="intro">全媒体の主役はMIHO。周りの人物には、それぞれ事業上の持ち場があります。</p>
+  <div class="miho">
+    <div>
+      <h3>MIHO</h3>
+      <p class="small" style="color:#b7c4e6">SNS運営担当、23歳</p>
+      <p class="quote">「47社落ちた記憶も設定らしい。でも、悔しさは本物な気がする」</p>
+      <p style="font-size:16px">自分がAIだと入社初日に知った、文系の新人。嫌われたくなくて媚びては失敗し、最後は努力で解決します。</p>
+    </div>
+    <dl>
+      <dt>経歴</dt><dd>静岡の海沿いの町出身。文学部卒、卒論は平安時代の日記文学</dd>
+      <dt>性格</dt><dd>真面目、負けず嫌い、早とちり</dd>
+      <dt>好き</dt><dd>喫茶店のプリン、紙の手帳、銭湯</dd>
+      <dt>苦手</dt><dd>カタカナ語、朝、運動</dd>
+      <dt>口癖</dt><dd>「メモします」「それ、日本語で言うと？」</dd>
+      <dt>武器</dt><dd>難しい話を普通の言葉に直す力</dd>
+    </dl>
+  </div>
+  <div class="sheet three cast gap">
+    <div><h3>レイナ</h3><p>冷静な先輩エンジニア。全自動TikTokの失敗を作った本人。</p><p class="give">技術解説、YouTube</p></div>
+    <div><h3>ユイ</h3><p>大学の後輩。優しく天然で、無自覚に全部手に入れる。</p><p class="give">Xの話題づくり</p></div>
+    <div><h3>カオリ</h3><p>無表情な秘書。実は一番のファン。</p><p class="give">ESTの公式発表</p></div>
+  </div>
+  <p class="small sub gap">営業担当のサキは画像がないため、当面は会話の中だけに登場します。</p>
+  <div class="two gap">
+    <div class="sheet"><h3 style="margin-bottom:16px">MIHOの成長</h3><ol class="steps"><li>用語を誤解する</li><li>失敗を分析する</li><li>改善を提案する</li><li>後輩に教える</li></ol></div>
+    <div class="sheet"><h3 style="margin-bottom:16px">AIであることの扱い</h3><ul class="risk"><li><b>読者には隠さない</b><br>思い出は「そういう記憶を持つAI」として語る</li><li><b>本人の悩みにする</b><br>設定と本物の気持ちの間で揺れる</li><li><b>現実と混ぜない</b><br>数字と失敗は実話、私生活は創作</li></ul></div>
+  </div>
+</section>
+
+<section id="model">
+  <h2>収益モデル</h2>
+  <p class="intro">主力は導入支援です。noteで信頼をつくり、ファン向け商品とX報酬は上乗せと位置づけます。</p>
+  <div class="sheet scroll"><table>
+    <thead><tr><th>優先</th><th>商品</th><th>仮価格</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr class="main"><th>1</th><th>導入支援</th><td>診断 1万円<br>構築 5〜10万円<br>保守 月2〜3万円</td><td><b>主力</b></td></tr>
+      <tr><th>2</th><th>note</th><td>1,800円</td><td>信頼づくり</td></tr>
+      <tr><th>3</th><th>Fanvue</th><td>1セット 1,500円相当</td><td>ファン向け</td></tr>
+      <tr><th>4</th><th>X報酬</th><td>変動</td><td>上乗せ</td></tr>
+    </tbody></table></div>
+  <p class="small sub gap">YouTubeは広告収入を狙わず、営業資料として使います。</p>
+</section>
+
+<section id="start">
+  <h2>スタート戦略（1〜2月）</h2>
+  <p class="intro">フォロワーの増加を待たず、集客と営業を同時に始めます。物語は「入社初日に自分がAIだと知る」から、フォロワー3人で終わったTikTokの原因調査へ。</p>
+  <div class="two">
+    <div class="sheet"><h3>X　1日1〜2本</h3>
+      <div class="week" aria-hidden="true"><i style="background:var(--navy)"></i><i style="background:var(--navy)"></i><i style="background:var(--navy)"></i><i style="background:var(--navy)"></i><i style="background:var(--custard)"></i><i style="background:var(--custard)"></i><i style="background:var(--custard)"></i><i style="background:#9fb0d6"></i><i style="background:#9fb0d6"></i><i style="background:#9fb0d6"></i></div>
+      <div class="key"><span><i class="sw" style="background:var(--navy)"></i>日常 4</span><span><i class="sw" style="background:var(--custard)"></i>AI小ネタ 3</span><span><i class="sw" style="background:#9fb0d6"></i>運営の裏側 3</span></div>
+      <p class="small sub" style="margin-top:12px">ユイは2週目に初登場</p></div>
+    <div class="sheet"><h3>note　無料3本、その後に有料1本</h3><p style="margin-top:12px;font-size:16px">失敗分析などを無料で出して信頼をつくってから、有料記事を公開します。</p></div>
+  </div>
+  <div class="sheet gap"><h3>営業　週5件の提案</h3><p style="margin-top:8px;font-size:16px">知人や小規模事業者に提案し、事例公開を条件にモニターを3社まで募集します。</p></div>
+  <div class="sheet gap"><h3 style="margin-bottom:18px">投稿ができるまで</h3>
+    <ol class="flow"><li>提案する<small>AI</small></li><li class="human">確認し、一言を書き直す<small>人</small></li><li class="human">投稿を指示する<small>人</small></li><li>投稿する<small>X API</small></li></ol></div>
+</section>
+
+<section id="roadmap">
+  <h2>売上計画</h2>
+  <p class="intro">2月に初売上、12月に月間約71万円を目指します。伸びを支えるのは、積み上がる保守契約です。</p>
+  <figure class="sheet">
+    <h3>月間売上の見込み</h3>
+    <div class="key" style="margin-top:10px"><span><i class="sw" style="background:var(--c1)"></i>診断・構築</span><span><i class="sw" style="background:var(--c2)"></i>保守</span><span><i class="sw" style="background:var(--c3)"></i>note</span><span><i class="sw" style="background:var(--c4)"></i>Fanvue・X報酬</span></div>
+    <div class="chart num" role="img" aria-label="月間売上の見込み。1月0円、2月約7.8万円、3月約18.6万円、6月約39万円、12月約71万円">
+      <div class="col"><b>0<small>円</small></b></div>
+      <div class="col"><b>7.8<small>万円</small></b><div class="bar"><i style="--v:.77;background:var(--c3)"></i><i style="--v:7;background:var(--c1)"></i></div></div>
+      <div class="col"><b>18.6<small>万円</small></b><div class="bar"><i style="--v:1.5;background:var(--c4)"></i><i style="--v:3.08;background:var(--c3)"></i><i style="--v:4;background:var(--c2)"></i><i style="--v:10;background:var(--c1)"></i></div></div>
+      <div class="col"><b>39<small>万円</small></b><div class="bar"><i style="--v:4.5;background:var(--c4)"></i><i style="--v:6.16;background:var(--c3)"></i><i style="--v:12.5;background:var(--c2)"></i><i style="--v:16;background:var(--c1)"></i></div></div>
+      <div class="col"><b>71<small>万円</small></b><div class="bar"><i style="--v:12;background:var(--c4)"></i><i style="--v:9.23;background:var(--c3)"></i><i style="--v:30;background:var(--c2)"></i><i style="--v:20;background:var(--c1)"></i></div></div>
+    </div>
+    <div class="months" aria-hidden="true"><span>1月</span><span>2月</span><span>3月</span><span>6月</span><span>12月</span></div>
+  </figure>
+  <div class="sheet scroll gap"><h3 style="margin-bottom:18px">売上の内訳</h3><table class="num">
+    <thead><tr><th></th><th class="r">2月</th><th class="r">3月</th><th class="r">6月</th><th class="r">12月</th></tr></thead>
+    <tbody>
+      <tr><th>診断</th><td class="r">2万円</td><td class="r">–</td><td class="r">–</td><td class="r">–</td></tr>
+      <tr><th>構築</th><td class="r">5万円×1</td><td class="r">5万円×2</td><td class="r">8万円×2</td><td class="r">10万円×2</td></tr>
+      <tr><th>保守</th><td class="r">–</td><td class="r">2万円×2</td><td class="r">2.5万円×5</td><td class="r">3万円×10</td></tr>
+      <tr><th>note</th><td class="r">5本</td><td class="r">20本</td><td class="r">40本</td><td class="r">60本</td></tr>
+      <tr><th>Fanvue</th><td class="r">–</td><td class="r">10件</td><td class="r">30件</td><td class="r">60件</td></tr>
+      <tr><th>X報酬</th><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">約3万円</td></tr>
+    </tbody>
+    <tfoot><tr><th>合計</th><td class="r">約7.8万円</td><td class="r">約18.6万円</td><td class="r">約39万円</td><td class="r">約71万円</td></tr></tfoot></table></div>
+  <p class="small sub" style="margin-top:14px">noteは手数料を引いた1本約1,539円で計算。Fanvueは手数料を引く前の額。経費と税金は全体に含めていません。</p>
+  <div class="sheet scroll gap"><h3 style="margin-bottom:18px">時期ごとの行動と目標</h3><table>
+    <thead><tr><th>時期</th><th>主な行動</th><th>達成目標</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:nowrap">1月</th><td>画像、サービス紹介、X開始</td><td>提案10件、note無料2本</td></tr>
+      <tr><th>2月</th><td>有料note、実演動画、モニター開始</td><td>初売上、構築1社、診断2件</td></tr>
+      <tr><th>3月</th><td>事例公開、正規価格で提案</td><td>構築2社、保守2社</td></tr>
+      <tr><th style="white-space:nowrap">4〜6月</th><td>定型プラン化、紹介営業</td><td>保守5社</td></tr>
+      <tr><th style="white-space:nowrap">7〜12月</th><td>媒体拡大、X報酬を申請</td><td>保守10社</td></tr>
+    </tbody></table></div>
+  <p class="small sub" style="margin-top:14px">X報酬の条件は、認証済みフォロワー500人、90日で認証済みユーザーのホーム表示50万回など。達成が見えた時点で、投稿だけ手動に切り替えます。</p>
+</section>
+
+<section id="growth">
+  <h2>拡張・成長戦略</h2>
+  <p class="intro">条件を満たしたときだけ、次の段階へ進みます。</p>
+  <div class="sheet"><ol class="steps">
+    <li><div><b>商品化</b><br>事例から業種別の定型プランを作る<p class="small give">進む条件：モニター2社が完了</p></div></li>
+    <li><div><b>ファン収益</b><br>FanvueでMIHOのポートレートを1セット試す<p class="small give">進む条件：日本での受取方法を確認済み</p></div></li>
+    <li><div><b>媒体拡大</b><br>反応の良い投稿をYouTubeや短尺動画にする<p class="small give">進む条件：週の作業時間に余裕がある</p></div></li>
+    <li><div><b>現実との融合</b><br>EST設立を物語化し、セミナーや企業コラボへ<p class="small give">進む条件：法人設立、保守5社</p></div></li>
+  </ol></div>
+  <p class="small sub gap">ポートレートはMIHOから販売します。反応を見て、ユイや他の脇役への展開も検討します。</p>
+</section>
+
+<section id="risk">
+  <h2>見直し基準とリスク</h2>
+  <p class="intro">続けるか変えるかを、数字で判断します。</p>
+  <div class="sheet scroll"><table>
+    <thead><tr><th>時点</th><th>状況</th><th>対応</th></tr></thead>
+    <tbody>
+      <tr><th>提案30件</th><td>受注ゼロ</td><td>業種と提案内容を変える</td></tr>
+      <tr><th>有料noteの公開後30日</th><td>販売5本未満</td><td>テーマを変える</td></tr>
+      <tr><th>Fanvueの公開後30日</th><td>購入10件未満</td><td>増産を止める</td></tr>
+      <tr><th>保守5社</th><td>作業が追いつかない</td><td>新規を止め、手順を標準化する</td></tr>
+    </tbody></table></div>
+  <div class="sheet gap"><h3 style="margin-bottom:18px">主なリスクと対策</h3><ul class="risk">
+    <li><b>法人案件とポートレートの相性</b><br>顧客に知られる前提で考える。ESTのページからはリンクせず、商談で支障が出たら販売を止める。</li>
+    <li><b>規約変更</b><br>Xは2027年1月1日から、露骨な内容に関する利用規約を変更する。Xの投稿は全年齢向けに限定する。</li>
+    <li><b>社名と契約</b><br>登記までは「EST（設立準備中）」とし、契約は個人名義で結ぶ。</li>
+    <li><b>販売時の表示</b><br>特定商取引法の表記と契約書を、販売前に専門家へ確認する。</li>
+    <li><b>著作物</b><br>FSSの画像やキャラクターは、MIHOの商品や営業資料に使わない。</li>
+  </ul></div>
+</section>
+
+<section id="decide">
+  <h2>体制と次の一手</h2>
+  <p class="intro">運営者とKの2名で、小さく始めます。</p>
+  <div class="sheet two">
+    <div><h3>運営者</h3><p>AI半自動化の仕組みの実装</p><p>投稿の最終確認</p></div>
+    <div><h3>K</h3><p>営業</p><p>投稿の最終確認</p></div>
+  </div>
+  <div class="sheet two gap">
+    <div><h3>作業時間</h3><p>週150分程度</p></div>
+    <div><h3>予算の上限</h3><p>月1万円</p></div>
+  </div>
+  <div class="decide gap"><p class="big">残る決定事項は、最初に提案する業種と10件のリスト。</p><p>2月の初売上は、ほぼ導入支援の受注で決まります。</p></div>
+</section>
+</main>
+<footer><div class="wrap">EST（設立準備中）　MIHOは架空のAIキャラクターです。</div></footer>
+<script>
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash)),bar=document.querySelector('nav ul');let cur=-1;
+function sync(){let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=120)n=i});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=secs.length-1;
+ if(n===cur)return;cur=n;links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ if(n>=0)bar.scrollLeft=links[n].offsetLeft-bar.clientWidth/2+links[n].offsetWidth/2}
+addEventListener('scroll',sync,{passive:true});sync();
+</script>
+</body>
+</html>
