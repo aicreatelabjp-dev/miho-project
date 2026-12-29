@@ -56,11 +56,16 @@ h3{font-size:19px;color:var(--navy)}
 .three p{margin-top:8px;font-size:16px}
 .give{font-weight:700;color:var(--caramel)}
 
-.miho{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;background:var(--navy);color:#fff;border-radius:10px;padding:32px}
+.miho{display:grid;grid-template-columns:42% 1fr;gap:28px 32px;align-items:center;background:var(--navy);color:#fff;border-radius:10px;padding:32px}
 .miho h3{color:#fff;font-size:30px}
 .miho dl{display:grid;grid-template-columns:4.6em 1fr;gap:8px 12px;font-size:15px;line-height:1.7}
 .miho dt{color:#b7c4e6}
 .quote{font-size:20px;line-height:1.75;margin:14px 0;font-weight:700}
+.miho img,.person img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.miho dl{grid-column:1/-1;border-top:1px solid #45568a;padding-top:22px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.person{display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.person p{margin-top:8px;font-size:15px;line-height:1.75}
 .cast p{margin-top:8px;font-size:15px;line-height:1.75}
 .steps{counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--rule)}
@@ -108,7 +113,7 @@ tfoot th,tfoot td{border-top:2px solid var(--navy);font-weight:700;color:var(--n
 footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-area-inset-bottom) + 36px);color:var(--sub);font-size:14px}
 
 @media(max-width:640px){
-  .two,.three,.miho,.flow,.flow.six{grid-template-columns:1fr}
+  .two,.three,.miho,.flow,.flow.six,.people{grid-template-columns:1fr}
   .three>*{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
   .three>*:first-child{padding-top:0}.three>*:last-child{padding-bottom:0}
   .flow li:not(:last-child)::after{content:none}
@@ -166,6 +171,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
   <h2>登場人物</h2>
   <p class="intro">全媒体の主役はMIHO。周りの人物には、それぞれ事業上の持ち場があります。</p>
   <div class="miho">
+    <img src="images/miho.jpg" width="864" height="1152" alt="グレージュのスーツ姿で名刺を持つMIHO">
     <div>
       <h3>MIHO</h3>
       <p class="small" style="color:#b7c4e6">SNS運営担当、23歳</p>
@@ -181,12 +187,13 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
       <dt>武器</dt><dd>難しい話を普通の言葉に直す力</dd>
     </dl>
   </div>
-  <div class="sheet three cast gap">
-    <div><h3>レイナ</h3><p>冷静な先輩エンジニア。全自動TikTokの失敗を作った本人。</p><p class="give">動画でMIHOに助言</p></div>
-    <div><h3>ユイ</h3><p>大学の後輩。優しく天然で、無自覚に全部手に入れる。</p><p class="give">Xの話題づくり</p></div>
-    <div><h3>カオリ</h3><p>無表情な秘書。実は一番のファン。</p><p class="give">ESTの公式発表</p></div>
+  <div class="people gap">
+    <div class="person"><img src="images/reina.jpg" width="560" height="747" loading="lazy" alt="ノートパソコンで作業するレイナ"><div><h3>レイナ</h3><p>冷静な先輩エンジニア。全自動TikTokの失敗を作った本人。</p><p class="give">動画でMIHOに助言</p></div></div>
+    <div class="person"><img src="images/yui.jpg" width="560" height="747" loading="lazy" alt="カフェでノートパソコンを使うユイ"><div><h3>ユイ</h3><p>大学の後輩。優しく天然で、無自覚に全部手に入れる。</p><p class="give">Xの話題づくり</p></div></div>
+    <div class="person"><img src="images/kaori.jpg" width="560" height="747" loading="lazy" alt="車のそばでタブレットを見るカオリ"><div><h3>カオリ</h3><p>無表情な秘書。実は一番のファン。</p><p class="give">ESTの公式発表</p></div></div>
+    <div class="person"><img src="images/saki.jpg" width="560" height="747" loading="lazy" alt="オフィスのカウンターで談笑するサキ"><div><h3>サキ</h3><p>営業担当の同僚。専門用語を勢いで使う。</p><p class="give">MIHOが質問する相手</p></div></div>
   </div>
-  <p class="small sub gap">営業担当のサキは画像がないため、当面は会話の中だけに登場します。技術説明は実在の運営者が監修し、動画内にも明記します。</p>
+  <p class="small sub gap">人物の画像はAIで生成したものです。技術説明は実在の運営者が監修し、動画内にも明記します。</p>
   <div class="two gap">
     <div class="sheet"><h3 style="margin-bottom:16px">MIHOの成長</h3><ol class="steps"><li>用語を誤解する</li><li>失敗を分析する</li><li>改善を提案する</li><li>後輩に教える</li></ol></div>
     <div class="sheet"><h3 style="margin-bottom:16px">AIであることの扱い</h3><ul class="risk"><li><b>読者には隠さない</b><br>思い出は「そういう記憶を持つAI」として語る</li><li><b>本人の悩みにする</b><br>設定と本物の気持ちの間で揺れる</li><li><b>現実と混ぜない</b><br>数字と失敗は実話、私生活は創作</li></ul></div>
