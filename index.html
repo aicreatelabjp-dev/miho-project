@@ -78,6 +78,7 @@ tfoot th,tfoot td{border-top:2px solid var(--navy);font-weight:700;color:var(--n
 .scroll{overflow-x:auto}
 .flow.six{grid-template-columns:repeat(3,1fr);row-gap:22px}.flow.six li:nth-child(3)::after{content:none}
 .gb{display:flex;gap:10px;align-items:flex-end}.gb>div{display:flex;flex-direction:column;align-items:center}.gb b{font-size:15px;margin-bottom:4px}.gb .bar i{height:calc(var(--v)*14px);border-radius:4px 4px 0 0}.chart.four,.months.four{grid-template-columns:repeat(4,1fr)}
+.stat b{display:block;font-size:40px;line-height:1.2;color:var(--navy)}.stat b small{font-size:18px}
 .main td,.main th{background:#fff8e1}
 .main>:first-child{box-shadow:-12px 0 #fff8e1}.main>:last-child{box-shadow:12px 0 #fff8e1}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
@@ -127,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 </div></header>
 
 <nav aria-label="目次"><ul>
-  <li><a href="#about">概要</a></li><li><a href="#media">媒体</a></li><li><a href="#cast">人物</a></li><li><a href="#model">収益</a></li><li><a href="#start">次の30日</a></li><li><a href="#roadmap">売上</a></li><li><a href="#growth">成長</a></li><li><a href="#risk">測定・リスク</a></li><li><a href="#decide">体制</a></li>
+  <li><a href="#about">概要</a></li><li><a href="#proof">裏付け</a></li><li><a href="#media">媒体</a></li><li><a href="#cast">人物</a></li><li><a href="#model">収益</a></li><li><a href="#start">次の30日</a></li><li><a href="#roadmap">売上</a></li><li><a href="#growth">成長</a></li><li><a href="#risk">測定・リスク</a></li><li><a href="#decide">体制</a></li>
 </ul></nav>
 
 <main class="wrap">
@@ -135,9 +136,26 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 <h2>企画概要</h2>
   <p class="intro">強みは、<mark>キャラクターは架空、運営の数字と失敗は実話</mark>であること。YouTubeを案件獲得の主軸にします。</p>
   <div class="decide"><p class="big">第4版では、最初の売上を企業タイアップ動画で狙います。</p><p>導入支援は、問い合わせが来たら対応する形に変えました。</p></div>
-  <div class="sheet gap"><h3>順番を変えた理由</h3><p style="margin-top:8px;font-size:16px">運営中の別アカウントに届く引き合いの中心は、SNSに困る小規模事業者ではなく、AIツールを宣伝したい企業でした。すでに声がかかっているため、営業なしで始められます。</p></div>
+  <div class="sheet gap"><h3>順番を変えた理由</h3><p style="margin-top:8px;font-size:16px">運営中の別アカウントに届く引き合いの中心は、SNSに困る小規模事業者ではなく、AIツールを宣伝したい企業でした。12件のうち8件が企業タイアップの打診です。</p></div>
   <div class="gap"><div class="sheet scroll"><table><thead><tr><th>顧客</th><th>提供するもの</th></tr></thead><tbody><tr class="main"><th>AIツールを宣伝したい企業</th><td><b>タイアップ動画</b></td></tr><tr><th>小規模事業者</th><td>SNS半自動化の導入支援</td></tr><tr><th>AI初心者</th><td>動画での解説、noteの手順書</td></tr><tr><th>MIHOのファン</th><td>Xの投稿、ポートレート</td></tr></tbody></table></div></div>
 </section>
+<section id="proof">
+  <h2>引き合いの実績</h2>
+  <p class="intro">運営中の別アカウントには、2026年5月末から12月末までに12件の打診が届きました。<mark>AIツールを動画で見せてほしい</mark>という需要は、すでにあります。</p>
+  <div class="sheet three stat">
+    <div><b class="num">8<small>件</small></b><p>企業タイアップの打診</p></div>
+    <div><b class="num">7<small>件</small></b><p>そのうち、AIの活用を見せる内容</p></div>
+    <div><b class="num">4<small>件</small></b><p>アフィリエイト、業務提携、講師・コンサル</p></div>
+  </div>
+  <div class="gap"><div class="sheet scroll"><table><thead><tr><th>タイアップで求められた題材</th><th>件数</th><th>MIHOで見せるなら</th></tr></thead><tbody><tr><th>AIでのアプリ・ゲーム開発</th><td>2件</td><td>プログラミング未経験で、初めて作ってみる</td></tr><tr><th>AI画像・動画の制作</th><td>2件</td><td>自分の動画素材を自分で作る</td></tr><tr><th>AIの業務効率化</th><td>1件</td><td>新人の仕事を1つ任せてみる</td></tr><tr><th>AIの速度・費用の比較</th><td>1件</td><td>違いを普通の言葉に直す</td></tr><tr><th>AIを24時間動かすサーバー</th><td>1件</td><td>「サーバーとは」から始める</td></tr><tr><th>パソコンの整理ソフト</th><td>1件</td><td>動画の途中で短く紹介する</td></tr></tbody></table></div></div>
+  <div class="sheet gap"><h3 style="margin-bottom:18px">企画への読み替え</h3><ul class="risk">
+    <li><b>難しいツールほど、MIHOの役割がある</b><br>題材の多くは初心者に説明しにくいものです。「AIがわからない新人」が、視聴者の代わりにつまずき、質問します。</li>
+    <li><b>短い動画と途中のPRも用意する</b><br>求められた形は、30〜60秒の短尺、長尺動画内の60〜120秒、8分以上の専用動画とさまざまです。</li>
+    <li><b>制作費を前提にできる</b><br>タイアップ8件はすべて、制作費や報酬を相談できる打診でした。</li>
+  </ul></div>
+  <div class="sheet gap"><h3>まだ裏付けがないこと</h3><p style="margin-top:8px;font-size:16px">いずれも打診の件数で、受注や売上の実績ではありません。別アカウントに届いたものなので、MIHOでも同じように届くかは、これから検証します。SNS半自動化の導入支援を依頼する打診は、12件の中にありませんでした。</p></div>
+</section>
+
 <section id="media">
 <h2>媒体の役割</h2>
   <p class="intro">動画は企業に見つけてもらう入口であり、タイアップの納品物でもあります。</p>
@@ -178,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 <section id="model">
 <h2>収益モデル</h2>
   <p class="intro">引き合いがあるものから順に売上にします。</p>
-  <div class="sheet scroll"><table><thead><tr><th>優先</th><th>収益源</th><th>理由と進め方</th></tr></thead><tbody><tr class="main"><th>1</th><td><b>企業タイアップ</b></td><td>引き合いがあり、営業が不要</td></tr><tr><th>2</th><td><b>講師・コンサル</b></td><td>単価次第。導入支援の実績にもなる</td></tr><tr><th>3</th><td><b>アフィリエイト</b></td><td>実際に使うツールだけ、動画の概要欄に置く</td></tr><tr><th>4</th><td><b>導入支援</b></td><td>問い合わせが来たら対応</td></tr><tr><th>別枠</th><td><b>Fanvue</b></td><td>MIHOのポートレート。3月開始</td></tr></tbody></table></div>
+  <div class="sheet scroll"><table><thead><tr><th>優先</th><th>収益源</th><th>理由と進め方</th></tr></thead><tbody><tr class="main"><th>1</th><td><b>企業タイアップ</b></td><td>別アカウントに8件の打診。営業が不要</td></tr><tr><th>2</th><td><b>講師・コンサル</b></td><td>単価次第。導入支援の実績にもなる</td></tr><tr><th>3</th><td><b>アフィリエイト</b></td><td>実際に使うツールだけ、動画の概要欄に置く</td></tr><tr><th>4</th><td><b>導入支援</b></td><td>問い合わせが来たら対応</td></tr><tr><th>別枠</th><td><b>Fanvue</b></td><td>MIHOのポートレート。3月開始</td></tr></tbody></table></div>
   <div class="sheet gap"><h3 style="margin-bottom:18px">タイアップを受ける条件</h3><ul class="risk"><li><b>固定の制作費は必須</b><br>成果報酬のみの案件は断る</li><li><b>契約前に決める</b><br>修正回数、二次利用料、支払時期</li><li><b>広告であることを示す</b><br>「PR」と明示し、YouTubeの有料プロモーション設定も使う</li><li><b>試すのは実在の運営者</b><br>MIHOの架空の体験を、使用感として語らせない</li><li><b>送信元を確かめる</b><br>公式サイトで照合し、不審なファイルは開かない</li></ul></div>
   <div class="sheet gap"><h3>MIHOの出演</h3><p style="margin-top:8px;font-size:16px">引き合いは別アカウントの実績に対するものです。最初の1〜2件は別アカウントで受け、MIHOは先方の了承があれば出演させます。その実績を媒体資料に載せ、MIHO単独の受注につなげます。</p></div>
   <h3 style="margin:36px 0 14px;font-size:22px">商品と価格</h3>
@@ -193,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 <h2>次の30日</h2>
   <p class="intro">届いている引き合いに返信し、タイアップ1件の契約と制作まで進めます。</p>
   <div class="sheet"><ol class="steps"><li><div><b>1週目</b><br>優先する案件に返信し、媒体資料を1枚作る</div></li><li><div><b>2週目</b><br>条件を比べ、1件に絞る</div></li><li><div><b>3〜4週目</b><br>契約と制作を進め、空いた時間でMIHOの1本目を作る</div></li></ol></div>
-  <div class="sheet gap"><h3>MIHOの1本目</h3><p style="margin-top:8px;font-size:16px">AIに全部任せたTikTok、フォロワー3人で終わりました</p></div>
+  <div class="sheet gap"><h3 style="margin-bottom:16px">MIHOの最初の動画案</h3><ol class="steps"><li><div><b>AIに全部任せたTikTok、フォロワー3人で終わりました</b><p class="small give">狙い：MIHOを知ってもらう</p></div></li><li><div><b>文系の新人が、AIで初めてゲームを作ってみた</b><p class="small give">裏付け：アプリ・ゲーム開発の打診2件</p></div></li><li><div><b>自分の動画素材を、AIで自分で作ってみた</b><p class="small give">裏付け：画像・動画制作の打診2件</p></div></li></ol><p class="small sub" style="margin-top:16px">2本目以降は、企業に見せられる見本も兼ねます。</p></div>
   <div class="sheet gap"><h3 style="margin-bottom:16px">動画の制作</h3><ol class="steps"><li><div>AIが台本案を作成</div></li><li><div>人が確認・修正</div></li><li><div>画面収録と編集</div></li><li><div>人が最終確認して公開</div></li><li><div>Xとショートに再利用</div></li></ol></div>
 </section>
 
