@@ -11,7 +11,7 @@
 :root{
   --navy:#1c2b52; --ink:#1f2638; --sub:#566079; --line:#d9deea; --rule:#eef1f7;
   --paper:#fff; --desk:#f1f4f9; --custard:#ffd257; --caramel:#8f5200;
-  --c1:#2f55b0; --c2:#d08a0c; --c3:#16967f; 
+  --c1:#2f55b0; --c2:#d08a0c; --c3:#16967f; --c4:#8a3f9e; 
   --pad:clamp(20px,5.4vw,56px);
 }
 *{box-sizing:border-box}
@@ -95,7 +95,7 @@ tfoot th,tfoot td{border-top:2px solid var(--navy);font-weight:700;color:var(--n
 .col b{color:var(--navy);font-size:18px;margin-bottom:6px;white-space:nowrap}
 .col small{font-size:13px;font-weight:400}
 .bar{width:44px;display:flex;flex-direction:column;gap:2px}
-.bar i{display:block;height:calc(var(--v)*4.1px)}
+.bar i{display:block;height:calc(var(--v)*3.6px)}
 .bar i:first-child{border-radius:4px 4px 0 0}
 .months{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:15px;color:var(--sub);padding-top:8px}
 
@@ -133,12 +133,12 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 <section id="about">
 <h2>企画概要</h2>
   <p class="intro">強みは、<mark>キャラクターは架空、運営の数字と失敗は実話</mark>であること。主な顧客は、SNSに手が回らない小規模事業者です。</p>
-  <div class="decide"><p class="big">第2版では、YouTubeを案件獲得の主軸にします。</p><p>Fanvueは延期し、X報酬とともに売上計画から外しました。</p></div>
+  <div class="decide"><p class="big">第2版では、YouTubeを案件獲得の主軸にします。</p><p>導入支援を主力に、noteとFanvueの収益を重ねます。</p></div>
   <div class="sheet gap"><h3>YouTubeを選ぶ根拠</h3><p style="margin-top:8px;font-size:16px">運営中の別キャラでは、案件の引き合いがYouTubeに集中しています。MIHOでも再現するかは、最初の6本で検証します。</p></div>
   <div class="sheet three gap">
     <div><h3>小規模事業者</h3><p>SNSに手が回らない</p><p class="give">半自動化の導入支援</p></div>
     <div><h3>AI初心者</h3><p>解説が難しい</p><p class="give">noteの手順書</p></div>
-    <div><h3>MIHOのファン</h3><p>もっと見たい</p><p class="give">Xの投稿</p></div>
+    <div><h3>MIHOのファン</h3><p>もっと見たい</p><p class="give">Xの投稿、ポートレート</p></div>
   </div>
 </section>
 <section id="media">
@@ -180,8 +180,8 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 
 <section id="model">
 <h2>収益モデル</h2>
-  <p class="intro">主力は導入支援です。noteがそれを補い、Fanvueは保留、X報酬は上乗せと位置づけます。</p>
-  <div class="sheet scroll"><table><thead><tr><th>優先</th><th>商品</th><th>仮価格</th></tr></thead><tbody><tr class="main"><th>1</th><td><b>導入支援</b></td><td>診断 1万円<br>構築 5〜10万円<br>保守 月2〜3万円</td></tr><tr><th>2</th><td><b>note</b></td><td>1,800円</td></tr><tr><th>保留</th><td><b>Fanvue</b></td><td>1セット 1,500円相当</td></tr><tr><th>上乗せ</th><td><b>X報酬</b></td><td>変動</td></tr></tbody></table></div>
+  <p class="intro">主力は導入支援です。noteとFanvueがそれを補い、X報酬は上乗せと位置づけます。</p>
+  <div class="sheet scroll"><table><thead><tr><th>優先</th><th>商品</th><th>仮価格</th></tr></thead><tbody><tr class="main"><th>1</th><td><b>導入支援</b></td><td>診断 1万円<br>構築 5〜10万円<br>保守 月2〜3万円</td></tr><tr><th>2</th><td><b>note</b></td><td>1,800円</td></tr><tr><th>3</th><td><b>Fanvue</b></td><td>1セット 1,500円相当</td></tr><tr><th>上乗せ</th><td><b>X報酬</b></td><td>変動</td></tr></tbody></table></div>
   <div class="sheet gap"><h3 style="margin-bottom:18px">受注までの流れ</h3><ol class="flow six"><li>YouTube</li><li>概要欄の相談フォーム</li><li>無料相談</li><li class="human">有料診断</li><li class="human">構築</li><li class="human">保守</li></ol><p class="small sub" style="margin-top:18px">黄色の線から先が有料です。</p></div>
 </section>
 
@@ -198,11 +198,11 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
 
 <section id="roadmap">
   <h2>売上計画</h2>
-  <p class="intro">2月に初売上、12月に月間約59.2万円を目指します。伸びを支えるのは、積み上がる保守契約です。</p>
+  <p class="intro">2月に初売上、12月に月間約68.2万円を目指します。伸びを支えるのは、積み上がる保守契約です。</p>
   <figure class="sheet">
     <h3>月間売上の見込み</h3>
-    <div class="key" style="margin-top:10px"><span><i class="sw" style="background:var(--c1)"></i>診断・構築</span><span><i class="sw" style="background:var(--c2)"></i>保守</span><span><i class="sw" style="background:var(--c3)"></i>note</span></div>
-    <div class="chart num" role="img" aria-label="月間売上の見込み。1月0円、2月約7.8万円、3月約17.1万円、6月約34.7万円、12月約59.2万円"><div class="col"><b>0<small>円</small></b></div><div class="col"><b>7.8<small>万円</small></b><div class="bar"><i style="--v:0.77;background:var(--c3)"></i><i style="--v:7;background:var(--c1)"></i></div></div><div class="col"><b>17.1<small>万円</small></b><div class="bar"><i style="--v:3.08;background:var(--c3)"></i><i style="--v:4;background:var(--c2)"></i><i style="--v:10;background:var(--c1)"></i></div></div><div class="col"><b>34.7<small>万円</small></b><div class="bar"><i style="--v:6.16;background:var(--c3)"></i><i style="--v:12.5;background:var(--c2)"></i><i style="--v:16;background:var(--c1)"></i></div></div><div class="col"><b>59.2<small>万円</small></b><div class="bar"><i style="--v:9.23;background:var(--c3)"></i><i style="--v:30;background:var(--c2)"></i><i style="--v:20;background:var(--c1)"></i></div></div></div>
+    <div class="key" style="margin-top:10px"><span><i class="sw" style="background:var(--c1)"></i>診断・構築</span><span><i class="sw" style="background:var(--c2)"></i>保守</span><span><i class="sw" style="background:var(--c3)"></i>note</span><span><i class="sw" style="background:var(--c4)"></i>Fanvue</span></div>
+    <div class="chart num" role="img" aria-label="月間売上の見込み。1月0円、2月約7.8万円、3月約18.6万円、6月約39.2万円、12月約68.2万円"><div class="col"><b>0<small>円</small></b></div><div class="col"><b>7.8<small>万円</small></b><div class="bar"><i style="--v:0.77;background:var(--c3)"></i><i style="--v:7;background:var(--c1)"></i></div></div><div class="col"><b>18.6<small>万円</small></b><div class="bar"><i style="--v:1.5;background:var(--c4)"></i><i style="--v:3.08;background:var(--c3)"></i><i style="--v:4;background:var(--c2)"></i><i style="--v:10;background:var(--c1)"></i></div></div><div class="col"><b>39.2<small>万円</small></b><div class="bar"><i style="--v:4.5;background:var(--c4)"></i><i style="--v:6.16;background:var(--c3)"></i><i style="--v:12.5;background:var(--c2)"></i><i style="--v:16;background:var(--c1)"></i></div></div><div class="col"><b>68.2<small>万円</small></b><div class="bar"><i style="--v:9;background:var(--c4)"></i><i style="--v:9.23;background:var(--c3)"></i><i style="--v:30;background:var(--c2)"></i><i style="--v:20;background:var(--c1)"></i></div></div></div>
     <div class="months" aria-hidden="true"><span>1月</span><span>2月</span><span>3月</span><span>6月</span><span>12月</span></div>
   </figure>
   <div class="sheet scroll gap"><h3 style="margin-bottom:18px">売上の内訳</h3><table class="num">
@@ -212,24 +212,24 @@ footer{border-top:1px solid var(--line);padding:24px var(--pad) calc(env(safe-ar
       <tr><th>構築</th><td class="r">5万円×1</td><td class="r">5万円×2</td><td class="r">8万円×2</td><td class="r">10万円×2</td></tr>
       <tr><th>保守</th><td class="r">–</td><td class="r">2万円×2</td><td class="r">2.5万円×5</td><td class="r">3万円×10</td></tr>
       <tr><th>note</th><td class="r">5本</td><td class="r">20本</td><td class="r">40本</td><td class="r">60本</td></tr>
-    </tbody>
-    <tfoot><tr><th>合計</th><td class="r">約7.8万円</td><td class="r">約17.1万円</td><td class="r">約34.7万円</td><td class="r">約59.2万円</td></tr></tfoot></table></div>
-  <p class="small sub" style="margin-top:14px">noteは手数料を引いた1本約1,539円で計算。振込手数料、経費、税金は含めていません。FanvueとX報酬は計画に入れていません。</p>
-  <div class="sheet scroll gap"><h3 style="margin-bottom:18px">時期ごとの行動と目標</h3><table><thead><tr><th style="white-space:nowrap">時期</th><th>主な行動</th><th>達成目標</th></tr></thead><tbody><tr><th style="white-space:nowrap">1月</th><td>導線の準備、動画1〜3本目、X開始</td><td>相談フォーム稼働、提案8件</td></tr><tr><th style="white-space:nowrap">2月</th><td>動画4〜6本目、有料note、モニター開始</td><td>初売上</td></tr><tr><th style="white-space:nowrap">3月</th><td>6本の検証、題材の絞り込み</td><td>構築2社、保守2社</td></tr><tr><th style="white-space:nowrap">4〜6月</th><td>連続企画、定型プラン化</td><td>保守5社</td></tr><tr><th style="white-space:nowrap">7〜12月</th><td>事例動画の拡充、X報酬の申請判断</td><td>保守10社</td></tr></tbody></table></div>
+    <tr><th>Fanvue</th><td class="r">–</td><td class="r">10件</td><td class="r">30件</td><td class="r">60件</td></tr></tbody>
+    <tfoot><tr><th>合計</th><td class="r">約7.8万円</td><td class="r">約18.6万円</td><td class="r">約39.2万円</td><td class="r">約68.2万円</td></tr></tfoot></table></div>
+  <p class="small sub" style="margin-top:14px">noteは手数料を引いた1本約1,539円で計算。Fanvueは1件1,500円相当で、手数料を引く前の額。noteの振込手数料、経費、税金は含めていません。X報酬は計画に入れていません。</p>
+  <div class="sheet scroll gap"><h3 style="margin-bottom:18px">時期ごとの行動と目標</h3><table><thead><tr><th style="white-space:nowrap">時期</th><th>主な行動</th><th>達成目標</th></tr></thead><tbody><tr><th style="white-space:nowrap">1月</th><td>導線の準備、動画1〜3本目、X開始</td><td>相談フォーム稼働、提案8件</td></tr><tr><th style="white-space:nowrap">2月</th><td>動画4〜6本目、有料note、モニター開始</td><td>初売上</td></tr><tr><th style="white-space:nowrap">3月</th><td>6本の検証、題材の絞り込み、Fanvue開始</td><td>構築2社、保守2社</td></tr><tr><th style="white-space:nowrap">4〜6月</th><td>連続企画、定型プラン化</td><td>保守5社</td></tr><tr><th style="white-space:nowrap">7〜12月</th><td>事例動画の拡充、X報酬の申請判断</td><td>保守10社</td></tr></tbody></table></div>
 </section>
 
 <section id="growth">
 <h2>拡張・成長戦略</h2>
   <p class="intro">条件を満たしたときだけ、次の段階へ進みます。</p>
-  <div class="sheet"><ol class="steps"><li><div><b>検証</b><br>6本を公開<p class="small give">進む条件：準備の完了</p></div></li><li><div><b>集中</b><br>問い合わせが来た題材を連続企画にする<p class="small give">進む条件：問い合わせ3件以上</p></div></li><li><div><b>商品化</b><br>業種別の定型プランを作る<p class="small give">進む条件：構築2社が完了</p></div></li><li><div><b>ファン収益</b><br>Fanvueで1セット試す<p class="small give">進む条件：週1本を3か月継続、受取方法を確認済み</p></div></li><li><div><b>現実との融合</b><br>EST設立の物語化、セミナー、企業コラボ<p class="small give">進む条件：法人設立、保守5社</p></div></li></ol></div>
-  <p class="small sub gap">ポートレートを販売する場合はMIHOから始め、反応を見てユイや他の脇役も検討します。</p>
+  <div class="sheet"><ol class="steps"><li><div><b>検証</b><br>6本を公開<p class="small give">進む条件：準備の完了</p></div></li><li><div><b>ファン収益</b><br>FanvueでMIHOのポートレートを1セット試す<p class="small give">進む条件：日本での受取方法を確認済み</p></div></li><li><div><b>集中</b><br>問い合わせが来た題材を連続企画にする<p class="small give">進む条件：問い合わせ3件以上</p></div></li><li><div><b>商品化</b><br>業種別の定型プランを作る<p class="small give">進む条件：構築2社が完了</p></div></li><li><div><b>現実との融合</b><br>EST設立の物語化、セミナー、企業コラボ<p class="small give">進む条件：法人設立、保守5社</p></div></li></ol></div>
+  <p class="small sub gap">ポートレートはMIHOから販売します。反応を見て、ユイや他の脇役への展開も検討します。</p>
 </section>
 
 <section id="risk">
 <h2>見直し基準とリスク</h2>
   <p class="intro">最重要指標は、<mark>動画ごとの問い合わせ数</mark>です。相談と受注の件数も動画別に記録します。</p>
-  <div class="sheet scroll"><table><thead><tr><th>状況</th><th>対応</th></tr></thead><tbody><tr><th>6本で問い合わせゼロ</th><td>別キャラで引き合いが来た題材と構成に寄せる</td></tr><tr><th>問い合わせはあるが受注ゼロ</th><td>価格と提案内容を見直す</td></tr><tr><th>提案30件で受注ゼロ</th><td>対象業種を変える</td></tr><tr><th>有料noteが30日で5本未満</th><td>テーマを変える</td></tr><tr><th>週1本が続かない</th><td>Xとnoteを減らし、動画を優先する</td></tr></tbody></table></div>
-  <div class="sheet gap"><h3 style="margin-bottom:18px">主なリスクと対策</h3><ul class="risk"><li><b>YouTubeの規約</b><br>AIの人物に専門家のふりをさせると、収益化の対象外になるとされる（第三者の解説）。MIHOは新人として描き、AIキャラであることを明記する。</li><li><b>YouTubeへの依存</b><br>直接営業を続け、受注経路を2本保つ。</li><li><b>X報酬</b><br>API投稿が対象になるかは不明。条件達成が近づいたら手動投稿に切り替える。</li><li><b>ポートレート</b><br>顧客に知られる前提で、販売するかを改めて判断する。</li><li><b>社名と契約</b><br>登記までは「EST（設立準備中）」とし、契約は個人名義で結ぶ。契約書と特定商取引法の表記は専門家に確認する。</li><li><b>著作物</b><br>FSSの画像やキャラクターは、動画、商品、営業資料に使わない。</li></ul></div>
+  <div class="sheet scroll"><table><thead><tr><th>状況</th><th>対応</th></tr></thead><tbody><tr><th>6本で問い合わせゼロ</th><td>別キャラで引き合いが来た題材と構成に寄せる</td></tr><tr><th>問い合わせはあるが受注ゼロ</th><td>価格と提案内容を見直す</td></tr><tr><th>提案30件で受注ゼロ</th><td>対象業種を変える</td></tr><tr><th>有料noteが30日で5本未満</th><td>テーマを変える</td></tr><tr><th>Fanvueが30日で10件未満</th><td>増産を止める</td></tr><tr><th>週1本が続かない</th><td>Xとnoteを減らし、動画を優先する</td></tr></tbody></table></div>
+  <div class="sheet gap"><h3 style="margin-bottom:18px">主なリスクと対策</h3><ul class="risk"><li><b>YouTubeの規約</b><br>AIの人物に専門家のふりをさせると、収益化の対象外になるとされる（第三者の解説）。MIHOは新人として描き、AIキャラであることを明記する。</li><li><b>YouTubeへの依存</b><br>直接営業を続け、受注経路を2本保つ。</li><li><b>X報酬</b><br>API投稿が対象になるかは不明。条件達成が近づいたら手動投稿に切り替える。</li><li><b>ポートレート</b><br>顧客に知られる前提で考える。ESTのページからはリンクせず、商談で支障が出たら販売を止める。</li><li><b>社名と契約</b><br>登記までは「EST（設立準備中）」とし、契約は個人名義で結ぶ。契約書と特定商取引法の表記は専門家に確認する。</li><li><b>著作物</b><br>FSSの画像やキャラクターは、動画、商品、営業資料に使わない。</li></ul></div>
 </section>
 
 <section id="decide">
