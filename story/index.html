@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1c2b52">
+<title>MIHOの台本</title>
+<style>
+:root{--navy:#1c2b52;--ink:#1f2638;--sub:#566079;--line:#cfd6e6;--desk:#f1f4f9;--custard:#ffd257;--red:#a3261f;--pad:clamp(16px,4vw,32px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-break:strict;overflow-wrap:anywhere}
+h1,h2,p,ul{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+textarea,input:not([type=checkbox]),select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px}
+textarea{display:block;resize:none;overflow:hidden}
+:focus-visible{outline:3px solid #2f55b0;outline-offset:1px}
+.main{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+
+#login{max-width:420px;margin:0 auto;padding:18vh var(--pad) 40px;display:grid;gap:14px}
+#login h1{font-size:28px;color:var(--navy)}
+#login label{font-size:15px;color:var(--sub)}
+#why{min-height:1.75em;color:var(--red);font-size:15px}
+
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) var(--pad) 14px}
+header h1,nav div,main,#bar>div{max-width:820px;margin:0 auto}
+header h1{font-size:21px}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding:0 var(--pad)}
+nav div{display:flex;gap:4px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);min-height:50px;padding:0 12px;background:none}
+nav button[aria-current=true]{color:var(--navy);font-weight:700;border-color:var(--custard)}
+main{padding:22px var(--pad) 150px}
+.hint{color:var(--sub);font-size:15px}
+section{margin-top:28px}
+h2{font-size:20px;color:var(--navy);margin-bottom:10px}
+.chapter{display:grid;gap:8px;margin-bottom:14px}
+.chapter>input{font-size:20px;font-weight:700;color:var(--navy);background:none;border-color:transparent transparent var(--line);border-radius:0;padding-left:0}
+.aim{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.aim span{color:var(--sub);font-size:15px;padding-top:10px}
+.beat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;display:grid;gap:10px;scroll-margin:70px}
+.lock{background:none}.lock textarea,.lock select{background:none;opacity:1;color:var(--sub);-webkit-text-fill-color:var(--sub)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top strong{color:var(--navy);font-size:18px}
+.top select{width:auto;min-height:44px}
+.top em,.log em{margin-left:auto;font-style:normal;font-size:14px;color:var(--sub)}
+.tools{margin-left:auto;display:flex;gap:6px}.tools button{padding:0 14px}
+.cast{display:flex;flex-wrap:wrap;gap:6px}
+.cast input{position:absolute;opacity:0}
+.cast label{position:relative;cursor:pointer}
+.cast span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;font-size:15px;color:var(--sub)}
+.cast input:checked+span{background:var(--custard);border-color:var(--custard);color:var(--navy);font-weight:700}
+.cast input:focus-visible+span{outline:3px solid #2f55b0}
+.lock .cast label{cursor:default}.lock .cast input:not(:checked)+span{display:none}
+.add{width:100%;border-style:dashed;margin-top:4px}
+.log{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.log li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 0;min-height:64px}
+.log li+li{border-top:1px solid var(--desk)}
+.log time{color:var(--sub);font-size:14px}.log span{flex:1 1 14em}.log button{margin-left:auto}
+#foot{position:fixed;inset:auto 0 0;z-index:3}
+#msg{max-width:820px;margin:0 auto 10px;width:calc(100% - 2*var(--pad));background:var(--navy);color:#fff;border-radius:8px;padding:10px 16px;white-space:pre-line;font-size:15px}
+#msg.bad{background:var(--red)}
+#bar{background:#fff;border-top:1px solid var(--line);padding:12px var(--pad) calc(env(safe-area-inset-bottom) + 12px)}
+#bar>div{display:flex;gap:10px;align-items:center}
+#bar span{flex:1;font-size:15px;color:var(--sub)}
+</style>
+</head>
+<body>
+<form id="login">
+  <h1>MIHOの台本</h1>
+  <input type="text" name="username" value="miho" autocomplete="username" hidden>
+  <label for="password">パスワード</label>
+  <input id="password" type="password" autocomplete="current-password" required autofocus>
+  <button id="go" class="main">開く</button>
+  <p id="why" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header><h1>MIHOの台本</h1></header>
+  <nav><div><button type="button" data-tab="story">台本</button><button type="button" data-tab="character">人物と決まり</button><button type="button" data-tab="history">履歴</button></div></nav>
+  <main id="main"></main>
+  <div id="foot">
+    <p id="msg" role="status" hidden></p>
+    <div id="bar" hidden><div><span>保存していない変更があります</span><button type="button" id="undo">取り消す</button><button type="button" id="save" class="main">保存する</button></div></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
